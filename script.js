@@ -36,7 +36,7 @@ function save() {
 function loadAd(box) {
   box.replaceChildren();
   const name = box.dataset.slot;
-  const code = (matchMedia("(max-width:850px)").matches && cfg[name + "M"]) || cfg[name];
+  const code = (screen.width <= 850 && cfg[name + "M"]) || cfg[name];
   if (!cfg.adsOn || box.closest("section").hidden) return;
   if (!code) { if (isAdmin()) box.append(el("em", { textContent: `Empty ad slot: ${name}` })); return; }
   const frame = el("iframe", { title: "Advertisement", scrolling: "no" });
