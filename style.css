@@ -86,3 +86,5 @@ form .row{margin-top:18px}
   .card strong{font-size:.85rem}
   .card small{font-size:.7rem}
 }
+/* Full screen button, moved in from the corner */
+#fullBtn{top:48px;left:24px;font-size:.95rem;padding:8px 16px}

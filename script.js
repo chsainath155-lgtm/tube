@@ -72,12 +72,20 @@ function layout() {
   document.documentElement.style.setProperty("--top", document.querySelector("header").offsetHeight + "px");
   const box = $("player"), frame = box.querySelector("iframe");
   if (!frame || !box.clientWidth) return;
-  const scale = Math.min(1, box.clientWidth / 720);
+  // Touch devices: always draw the player at one fixed PC size, so fullscreen looks the same
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const w = touch ? 960 : box.clientWidth, h = touch ? 540 : box.clientHeight;
+  const scale = Math.min(box.clientWidth / w, box.clientHeight / h);
   Object.assign(frame.style, {
-    width: box.clientWidth / scale + "px", height: box.clientHeight / scale + "px",
-    transform: `scale(${scale})`, transformOrigin: "0 0",
+    position: "absolute", width: w + "px", height: h + "px", transformOrigin: "0 0",
+    left: (box.clientWidth - w * scale) / 2 + "px", top: (box.clientHeight - h * scale) / 2 + "px",
+    transform: `scale(${scale})`,
   });
-  $("shield").style.transform = `scale(${scale})`;
+  // keep the popout cover on the video's top-right corner
+  Object.assign($("shield").style, {
+    right: (box.clientWidth - w * scale) / 2 + "px", top: (box.clientHeight - h * scale) / 2 + "px",
+    transform: `scale(${scale})`,
+  });
 }
 new ResizeObserver(layout).observe($("player"));
 
