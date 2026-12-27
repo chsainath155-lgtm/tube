@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="logo"><img id="logoImg" alt="" hidden><b id="logoMark">▶</b><span id="brand"></span></button>
+  <input id="search" type="search" placeholder="Search videos" aria-label="Search videos">
+  <button id="themeBtn">Light / Dark</button>
+  <button class="admin primary" id="addBtn">Upload</button>
+  <button class="admin" id="settingsBtn">Settings</button>
+  <button class="admin" id="lockBtn">Log out</button>
+</header>
+<main>
+  <section id="home">
+    <div class="ad" data-slot="homeTop"></div>
+    <nav id="chips" aria-label="Categories"></nav>
+    <div id="grid"></div>
+    <div class="ad" data-slot="homeBottom"></div>
+  </section>
+  <section id="watch" hidden>
+    <div>
+      <div class="ad" data-slot="above"></div>
+      <div id="player"></div>
+      <h2 id="title"></h2>
+      <div class="row">
+        <button id="homeBtn">Home</button><button id="nextBtn">Next video</button>
+        <button id="shareBtn">Copy link</button>
+        <button class="admin" id="editBtn">Edit</button><button class="admin" id="delBtn">Delete</button>
+      </div>
+      <div class="ad" data-slot="below"></div>
+      <p id="desc"></p>
+    </div>
+    <aside id="related"></aside>
+  </section>
+</main>
+<footer id="footer"></footer>
+<dialog id="dialog"><form id="form" method="dialog"></form></dialog>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
